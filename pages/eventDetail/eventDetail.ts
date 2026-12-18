@@ -1,16 +1,51 @@
-import { Component } from '@angular/core';
-import { NavParams, ViewController } from 'ionic-angular';
-import { Event } from '../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import {
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonItemDivider,
+  IonItemGroup,
+  IonList,
+  IonTitle,
+  IonToolbar,
+  ModalController,
+} from '@ionic/angular';
+
 import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Event } from '../../data/models';
 
 @Component({
   selector: 'page-eventDetail',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonContent,
+    IonFab,
+    IonFabButton,
+    IonList,
+    IonItemGroup,
+    IonItemDivider,
+    IonItem,
+    IonIcon,
+  ],
   templateUrl: 'eventDetail.html',
   styleUrls: ['eventDetail.css'],
 })
-export class EventDetailPage {
-  event: Event;
+export class EventDetailPage implements OnInit {
+  @Input() event: Event;
   keys: string[];
   tracks = {};
   videoWidth: number = 0;
@@ -19,17 +54,21 @@ export class EventDetailPage {
   hasStream: boolean = false;
 
   constructor(
-    params: NavParams,
-    public viewCtrl: ViewController,
+    public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
-  ) {
-    console.log('EventDetailPage', params);
-    this.event = params.data.event;
+  ) {}
+
+  ngOnInit() {
+    if (!this.event) {
+      return;
+    }
     this.event.date = new Date(this.event.date);
     this.keys = Object.keys(this.event);
     this.tracks = this.eventService.tracks;
-    this.persons = this.event.persons.map((obj) => obj.public_name).join(', ');
+    this.persons = (this.event.persons || [])
+      .map((obj) => obj.public_name)
+      .join(', ');
     this.hasStream = this.checkForStream(this.event.room);
   }
 
@@ -71,9 +110,10 @@ export class EventDetailPage {
     }
     console.log(
       'videoItemGroup',
-      document.querySelector('#videoItemGroup').offsetWidth
+      (document.querySelector('#videoItemGroup') as HTMLElement).offsetWidth
     );
-    this.videoWidth = document.querySelector('#videoItem').offsetWidth - 30;
+    this.videoWidth =
+      (document.querySelector('#videoItem') as HTMLElement).offsetWidth - 30;
     this.videoHeight = this.videoWidth / 1.77;
     console.log('calcPlayerSize', this.videoWidth, this.videoHeight);
   }

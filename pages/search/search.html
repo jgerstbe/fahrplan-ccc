@@ -1,22 +1,19 @@
-<!-- <ion-header>
-  <ion-navbar>
-    <ion-title>Search</ion-title>
-  </ion-navbar>
-</ion-header> -->
 <ion-content>
   <ion-searchbar
     class="sticky bg-white"
     (ionInput)="getItems($event)"
   ></ion-searchbar>
   <ion-list>
-    <ion-item *ngFor="let session of sessions" (click)="clickDetail(session)">
-      {{ session.title }}<br />
-      <small>
-        <span [ngStyle]="{color: eventService.tracks[session.track]}"
-          >{{ session.track || 'No track'}}</span
-        >&nbsp;
-        <span>{{ getPersonsString(session.persons) }}</span>
-      </small>
+    <ion-item *ngFor="let session of sessions" button (click)="clickDetail(session)">
+      <ion-label>
+        {{ session.title }}<br />
+        <small>
+          <span [ngStyle]="{color: eventService.tracks[session.track]}"
+            >{{ session.track || 'No track'}}</span
+          >&nbsp;
+          <span>{{ getPersonsString(session.persons) }}</span>
+        </small>
+      </ion-label>
     </ion-item>
   </ion-list>
 </ion-content>

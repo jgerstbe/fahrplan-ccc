@@ -1,19 +1,41 @@
-import { Component } from '@angular/core';
-import { Platform } from 'ionic-angular';
-
-import { TabsPage } from '../pages/tabs/tabs';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import {
+  bookmark,
+  calendar,
+  close,
+  create,
+  heart,
+  list,
+  search,
+  settings,
+  star,
+  starOutline,
+  trash,
+} from 'ionicons/icons';
 
 @Component({
-  templateUrl: 'app.html'
+  selector: 'app-root',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [IonApp, IonRouterOutlet],
+  templateUrl: 'app.html',
 })
-export class MyApp {
-  rootPage:any = TabsPage;
-
-  constructor(platform: Platform) {
-    platform.ready().then(() => {
-      // Okay, so the platform is ready and our plugins are available.
-      // Here you can do any higher level native things you might need.
-
+export class AppComponent {
+  constructor() {
+    addIcons({
+      bookmark,
+      calendar,
+      close,
+      create,
+      heart,
+      list,
+      search,
+      settings,
+      star,
+      starOutline,
+      trash,
     });
   }
 }

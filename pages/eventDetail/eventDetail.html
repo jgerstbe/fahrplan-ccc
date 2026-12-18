@@ -1,23 +1,24 @@
 <ion-header>
-  <ion-navbar>
-    <ion-title> {{event.title}} </ion-title>
-    <ion-buttons end>
-      <button ion-button icon-only (click)="viewCtrl.dismiss()">
+  <ion-toolbar>
+    <ion-title> {{event?.title}} </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="modalCtrl.dismiss()">
         <ion-icon name="close"></ion-icon>
-      </button>
+      </ion-button>
     </ion-buttons>
-  </ion-navbar>
+  </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <ion-fab right bottom>
-    <button
-      ion-fab
+<ion-content *ngIf="event">
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button
       color="primary"
       (click)="favoriteService.toggle(event.guid)"
     >
-      <ion-icon name="{{favoriteService.isFavorite(event.guid)}}"></ion-icon>
-    </button>
+      <ion-icon
+        name="{{ favoriteService.isFavorite(event.guid) ? 'star' : 'star-outline' }}"
+      ></ion-icon>
+    </ion-fab-button>
   </ion-fab>
 
   <ion-list>
@@ -96,7 +97,7 @@
       <ion-item>
         <strong>Recording&nbsp;</strong>
         <a
-          href="https://streaming.media.ccc.de/38c3/relive/{{event.guid}}"
+          href="https://streaming.media.ccc.de/40c3/relive/{{event.guid}}"
           target="_blank"
           >Relive</a
         >&nbsp;

@@ -1,19 +1,43 @@
-import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-import { EventDetailPage } from '../eventDetail/eventDetail';
-import { Day } from ' ../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
-import { EventService } from '../../data/event.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonItemDivider,
+  IonItemGroup,
+  IonLabel,
+  IonList,
+  ModalController,
+  ViewDidEnter,
+} from '@ionic/angular';
 import { cloneDeep } from 'lodash';
+import { Subscription } from 'rxjs';
+
+import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Day } from '../../data/models';
+import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-favorites',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    IonContent,
+    IonList,
+    IonItemGroup,
+    IonItemDivider,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
   templateUrl: 'favorites.html',
   styleUrls: ['../../styles/sticky.css'],
 })
-export class FavoritesPage {
+export class FavoritesPage implements OnInit, OnDestroy, ViewDidEnter {
   constructor(
-    public navCtrl: NavController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
@@ -22,6 +46,28 @@ export class FavoritesPage {
   days: Day[] = [];
   tracks;
   activeDay: number = 0;
+  private scheduleSubscription?: Subscription;
+  private favoritesSubscription?: Subscription;
+
+  ngOnInit() {
+    this.scheduleSubscription = this.eventService.onSchedule
+      .asObservable()
+      .subscribe((data) => {
+        if (data) {
+          this.init();
+        }
+      });
+    this.favoritesSubscription = this.favoriteService.favorites$.subscribe(
+      () => {
+        this.init();
+      }
+    );
+  }
+
+  ngOnDestroy() {
+    this.scheduleSubscription?.unsubscribe();
+    this.favoritesSubscription?.unsubscribe();
+  }
 
   ionViewDidEnter() {
     this.init();
@@ -33,13 +79,9 @@ export class FavoritesPage {
 
     // filter favs
     this.days.map((day, index) => {
-      day.rooms = day.rooms.filter((room) => {
-        if (this.favoriteService.favorites.indexOf(room.guid) !== -1) {
-          // enthalten
-          return true;
-        }
-        return false;
-      });
+      day.rooms = day.rooms.filter((room) =>
+        this.favoriteService.isFavorite(room.guid)
+      );
       if (index === this.days.length - 1) {
         setTimeout(() => this.scrollToActiveDay(), 100);
       }
@@ -66,8 +108,12 @@ export class FavoritesPage {
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 
   removeFavorite(room) {

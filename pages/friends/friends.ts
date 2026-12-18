@@ -1,36 +1,68 @@
-import { Component } from '@angular/core';
-import { ModalController, NavParams, ViewController } from 'ionic-angular';
-import { Day } from ' ../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
-import { EventService } from '../../data/event.service';
-import { EventDetailPage } from '../eventDetail/eventDetail';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import {
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonItemDivider,
+  IonItemGroup,
+  IonLabel,
+  IonList,
+  IonTitle,
+  IonToolbar,
+  ModalController,
+} from '@ionic/angular';
 import { cloneDeep } from 'lodash';
+
+import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Day } from '../../data/models';
+import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-friends',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonContent,
+    IonList,
+    IonItemGroup,
+    IonItemDivider,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
   templateUrl: 'friends.html',
   styleUrls: ['../../styles/sticky.css'],
 })
-export class FriendsPage {
+export class FriendsPage implements OnInit {
+  @Input() friendUuid: string;
+
   constructor(
-    public params: NavParams,
-    public viewCtrl: ViewController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
-  ) {
-    console.log('params', params);
-  }
+  ) {}
+
   days: Day[] = [];
   tracks;
   friend: any;
 
-  ionViewDidEnter() {
-    if (!this.params.data.friendUuid) {
+  ngOnInit() {
+    if (!this.friendUuid) {
       return;
     }
     this.favoriteService
-      .loadFriendsFavorites(this.params.data.friendUuid)
+      .loadFriendsFavorites(this.friendUuid)
       .subscribe((data: any) => {
         console.log('GOT FRIEND DATA', data);
         this.friend = data;
@@ -63,7 +95,11 @@ export class FriendsPage {
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 }

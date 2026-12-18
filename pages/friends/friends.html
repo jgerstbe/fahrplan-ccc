@@ -1,12 +1,12 @@
 <ion-header>
-  <ion-navbar>
+  <ion-toolbar>
     <ion-title> Schedule of {{friend ? friend.nickname : '???'}} </ion-title>
-    <ion-buttons end>
-      <button ion-button icon-only (click)="viewCtrl.dismiss()">
+    <ion-buttons slot="end">
+      <ion-button (click)="modalCtrl.dismiss()">
         <ion-icon name="close"></ion-icon>
-      </button>
+      </ion-button>
     </ion-buttons>
-  </ion-navbar>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content>
@@ -19,7 +19,7 @@
         <ion-icon
           name="bookmark"
           [ngStyle]="{color: tracks[room.track]}"
-          item-start
+          slot="start"
         ></ion-icon>
         <ion-label (click)="clickDetail(room)">
           {{room.title}}
@@ -29,7 +29,6 @@
           <br />
           <span [ngStyle]="{color: tracks[room.track]}"> {{room.track}} </span>
         </ion-label>
-        <!-- <ion-icon name="{{favoriteService.isFavorite(room.guid)}}" style="color:gold;" item-end></ion-icon> -->
       </ion-item>
     </ion-item-group>
   </ion-list>

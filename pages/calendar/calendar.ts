@@ -1,18 +1,41 @@
-import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-import { EventDetailPage } from '../eventDetail/eventDetail';
-import { Day } from ' ../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonSegment,
+  IonSegmentButton,
+  ModalController,
+} from '@ionic/angular';
+import { Subscription } from 'rxjs';
+
 import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Day } from '../../data/models';
+import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-calendar',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    IonContent,
+    IonSegment,
+    IonSegmentButton,
+    IonList,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
   templateUrl: 'calendar.html',
   styleUrls: ['../../styles/sticky.css', '../../styles/bg.css'],
 })
-export class CalendarPage {
+export class CalendarPage implements OnInit, OnDestroy {
   constructor(
-    public navCtrl: NavController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
@@ -21,12 +44,21 @@ export class CalendarPage {
   days: Day[] = [];
   tracks;
   activeDay: number = 0;
+  private scheduleSubscription?: Subscription;
 
   ngOnInit() {
-    // subsscribe to schedule update
-    this.eventService.onSchedule.asObservable().subscribe((data) => {
-      this.parseSchedule();
-    });
+    // subscribe to schedule update
+    this.scheduleSubscription = this.eventService.onSchedule
+      .asObservable()
+      .subscribe((data) => {
+        if (data) {
+          this.parseSchedule();
+        }
+      });
+  }
+
+  ngOnDestroy() {
+    this.scheduleSubscription?.unsubscribe();
   }
 
   parseSchedule() {
@@ -42,12 +74,20 @@ export class CalendarPage {
     this.activeDay = isToday.length > 0 ? isToday[0].index - 1 : this.activeDay;
   }
 
+  onDayChange(ev: any) {
+    this.activeDay = ev.detail.value;
+  }
+
   clickDetail(event) {
     this.presentEventDetailModal({ event: event });
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 }

@@ -1,18 +1,31 @@
-import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-import { EventDetailPage } from '../eventDetail/eventDetail';
-import { Day } from ' ../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { IonContent, IonIcon, IonItem, IonItemDivider, IonItemGroup, IonLabel, ModalController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
+
 import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Day } from '../../data/models';
+import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-event',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    IonContent,
+    IonItemGroup,
+    IonItemDivider,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
   templateUrl: 'event.html',
   styleUrls: ['../../styles/sticky.css'],
 })
-export class EventPage {
+export class EventPage implements OnInit, OnDestroy {
   constructor(
-    public navCtrl: NavController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
@@ -20,9 +33,28 @@ export class EventPage {
 
   days: Day[] = [];
   tracks;
+  private scheduleSubscription?: Subscription;
 
   ngOnInit() {
+    this.scheduleSubscription = this.eventService.onSchedule
+      .asObservable()
+      .subscribe((data) => {
+        if (data) {
+          this.parseSchedule();
+        }
+      });
+  }
+
+  ngOnDestroy() {
+    this.scheduleSubscription?.unsubscribe();
+  }
+
+  parseSchedule() {
     this.tracks = this.eventService.tracks;
+    this.days = [];
+    if (!this.eventService.conference) {
+      return;
+    }
     this.eventService.conference.days.forEach((day, index) => {
       const parsedDay = new Day(
         day.index,
@@ -58,7 +90,11 @@ export class EventPage {
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 }
