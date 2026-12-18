@@ -16,7 +16,7 @@ Ionic webapp for the chaos communication congress (CCC) event.
 
 ## local development
 
-The app is served at http://localhost:4200/ (or http://debian.orb.local:4200/ in this environment) after running `npm start`.
+The app is served at http://localhost:4200/ after running `npm start`.
 
 ## Sync / Firebase setup
 
