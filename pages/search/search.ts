@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/
 import { FormsModule } from '@angular/forms';
 import {
   IonContent,
+  IonIcon,
   IonItem,
   IonLabel,
   IonList,
@@ -26,6 +27,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
     IonContent,
     IonSearchbar,
     IonList,
+    IonIcon,
     IonItem,
     IonLabel,
   ],

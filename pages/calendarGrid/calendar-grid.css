@@ -166,6 +166,29 @@
   z-index: 2;
 }
 
+.cal-slot.has-friends .cal-title {
+  padding-right: 20px;
+}
+
+.cal-friends {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-height: calc(100% - 8px);
+  overflow: hidden;
+}
+
+.cal-friends .friend-avatar {
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
+  box-shadow: 0 0 0 1px var(--app-surface);
+}
+
 .cal-title {
   display: block;
   font-size: 0.78rem;

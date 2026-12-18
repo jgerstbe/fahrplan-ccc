@@ -17,8 +17,19 @@
           {{room.room}}
           <br />
           <span [ngStyle]="{color: tracks[room.track]}"> {{room.track}} </span>
-          <br />
-          <i>{{favoriteService.friendsInSession(room.guid)}}</i>
+          <small
+            class="friends-line"
+            *ngIf="favoriteService.friendsInSessionList(room.guid).length"
+          >
+            <span
+              class="friend-avatar"
+              *ngFor="let name of favoriteService.friendsInSessionList(room.guid)"
+              [title]="name"
+              [attr.aria-label]="name"
+              >{{ name.charAt(0) }}</span
+            >
+            <span>{{ favoriteService.friendsInSession(room.guid) }}</span>
+          </small>
         </ion-label>
         <ion-icon
           name="{{ favoriteService.isFavorite(room.guid) ? 'star' : 'star-outline' }}"

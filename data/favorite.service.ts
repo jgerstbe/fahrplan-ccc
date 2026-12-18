@@ -634,16 +634,23 @@ export class FavoriteService {
     );
   }
 
-  friendsInSession(sessId: string) {
-    const nameList: string[] = [];
-    this.localFriends.forEach((friend: any) => {
+  friendsInSessionList(sessId: string): string[] {
+    const names: string[] = [];
+    this.localFriends.forEach((friend: any, friendId: string) => {
       if (
-        Array.isArray(friend.favorites) &&
+        Array.isArray(friend?.favorites) &&
         friend.favorites.indexOf(sessId) !== -1
       ) {
-        nameList.push(friend.nickname);
+        const name = (friend.nickname || this.friendsNicks.get(friendId) || '').trim();
+        if (name) {
+          names.push(name);
+        }
       }
     });
-    return nameList.join(', ');
+    return Array.from(new Set(names));
+  }
+
+  friendsInSession(sessId: string) {
+    return this.friendsInSessionList(sessId).join(', ');
   }
 }

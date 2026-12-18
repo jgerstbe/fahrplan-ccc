@@ -16,7 +16,28 @@
           [ngStyle]="{color: tracks[event.track]}"
           title="{{event.track}}"
         ></ion-icon>
-        <ion-label> {{event.start}} - {{event.title}} </ion-label>
+        <ion-label>
+          {{event.start}} - {{event.title}}
+          <small
+            class="friends-line"
+            *ngIf="favoriteService.friendsInSessionList(event.guid).length"
+          >
+            <span
+              class="friend-avatar"
+              *ngFor="let name of favoriteService.friendsInSessionList(event.guid)"
+              [title]="name"
+              [attr.aria-label]="name"
+              >{{ name.charAt(0) }}</span
+            >
+            <span>{{ favoriteService.friendsInSession(event.guid) }}</span>
+          </small>
+        </ion-label>
+        <ion-icon
+          *ngIf="favoriteService.isFavorite(event.guid)"
+          name="star"
+          slot="end"
+          class="favorite-star"
+        ></ion-icon>
       </ion-item>
     </ion-item-group>
   </ion-item-group>

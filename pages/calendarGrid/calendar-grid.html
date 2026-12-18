@@ -91,6 +91,7 @@
     <div class="cal-col" *ngFor="let col of columns">
       <div
         class="cal-slot"
+        [class.has-friends]="favoriteService.friendsInSessionList(s.room.guid).length > 0"
         *ngFor="let s of col"
         [ngStyle]="slotStyle(s)"
         (click)="clickDetail(s.room)"
@@ -105,6 +106,20 @@
           {{ s.room.title }}
         </span>
         <span class="cal-meta">{{ s.room.start }} · {{ s.room.room }}</span>
+        <ng-container
+          *ngIf="favoriteService.friendsInSessionList(s.room.guid) as friendNames"
+        >
+          <span *ngIf="friendNames.length" class="cal-friends">
+            <span
+              class="friend-avatar"
+              *ngFor="let name of friendNames"
+              [title]="name"
+              [attr.aria-label]="name"
+            >
+              {{ name.charAt(0) }}
+            </span>
+          </span>
+        </ng-container>
       </div>
     </div>
   </div>

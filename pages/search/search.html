@@ -15,7 +15,26 @@
           >&nbsp;
           <span>{{ getPersonsString(session.persons) }}</span>
         </small>
+        <small
+          class="friends-line"
+          *ngIf="favoriteService.friendsInSessionList(session.guid).length"
+        >
+          <span
+            class="friend-avatar"
+            *ngFor="let name of favoriteService.friendsInSessionList(session.guid)"
+            [title]="name"
+            [attr.aria-label]="name"
+            >{{ name.charAt(0) }}</span
+          >
+          <span>{{ favoriteService.friendsInSession(session.guid) }}</span>
+        </small>
       </ion-label>
+      <ion-icon
+        *ngIf="favoriteService.isFavorite(session.guid)"
+        name="star"
+        slot="end"
+        class="favorite-star"
+      ></ion-icon>
     </ion-item>
   </ion-list>
 </ion-content>
