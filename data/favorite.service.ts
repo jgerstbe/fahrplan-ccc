@@ -1,16 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { concatMap, delay, tap, toArray } from 'rxjs/operators';
-import { forkJoin, from } from 'rxjs';
+import { from } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FavoriteService {
-  pantryId: string = 'e6653968-fcf0-46db-96b7-3d8f4bc8b16d';
-  jsonbox: string =
-    'https://getpantry.cloud/apiv1/pantry/' + this.pantryId + '/';
-  favLocator: string = 'fpccc_favorites_2025';
+  private readonly pantryId: string = 'c1f21fea-716a-4a6b-9264-2df69a51c666';
+  private readonly pantryStorageUrl: string = 'https://getpantry.cloud/apiv1/pantry/' + this.pantryId + '/basket/';
+  private readonly favLocator: string = 'fpccc_favorites_2026';
   public favorites: string[] = [];
   public friends: string[] = [];
   public localFriends: Map<string, string> = new Map();
@@ -56,7 +55,7 @@ export class FavoriteService {
       const uuid = localStorage.getItem('fpccc_uuid');
       if (uuid !== null) {
         this.uuid = uuid;
-        this.http.get(this.jsonbox + 'basket/' + uuid).subscribe(
+        this.http.get(this.pantryStorageUrl + uuid).subscribe(
           (data: any) => {
             console.log('LOAD', data);
             this.nickname = data.nickname ? data.nickname : 'Anon_' + uuid;
@@ -131,7 +130,7 @@ export class FavoriteService {
   }
 
   createEntry(uuid: string, data: any) {
-    fetch(this.jsonbox + 'basket/' + uuid, {
+    fetch(this.pantryStorageUrl + uuid, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -173,7 +172,7 @@ export class FavoriteService {
   }
 
   loadFriendsFavorites(friendsUuid: string) {
-    return this.http.get(this.jsonbox + 'basket/' + friendsUuid).pipe(
+    return this.http.get(this.pantryStorageUrl + friendsUuid).pipe(
       tap((friend: any) => {
         this.friendsNicks.set(friendsUuid, friend.nickname);
         this.localFriends.set(friendsUuid, friend);

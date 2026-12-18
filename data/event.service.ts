@@ -18,7 +18,7 @@ export class EventService {
   }
 
   initService() {
-    const congressUrl = 'https://api.events.ccc.de/congress/2025/schedule.json';
+    const congressUrl = 'https://api.events.ccc.de/congress/2026/schedule.json';
     this.http.get(congressUrl).subscribe(
       (data: any) => {
         this.conference = data.schedule.conference;
