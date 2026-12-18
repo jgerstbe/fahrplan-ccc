@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { IonContent, IonIcon, IonItem, IonItemDivider, IonItemGroup, IonLabel, ModalController } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 
@@ -11,6 +11,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
 @Component({
   selector: 'page-event',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     IonContent,

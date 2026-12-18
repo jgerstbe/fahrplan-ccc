@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import {
   IonButton,
   IonButtons,
@@ -24,6 +24,7 @@ import { Event } from '../../data/models';
 @Component({
   selector: 'page-eventDetail',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     IonHeader,

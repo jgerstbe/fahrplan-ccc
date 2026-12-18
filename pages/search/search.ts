@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonContent,
   IonItem,
+  IonLabel,
   IonList,
   IonSearchbar,
   ModalController,
@@ -18,6 +19,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
 @Component({
   selector: 'page-search',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FormsModule,
@@ -25,6 +27,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
     IonSearchbar,
     IonList,
     IonItem,
+    IonLabel,
   ],
   templateUrl: 'search.html',
   styleUrls: ['../../styles/sticky.css', '../../styles/bg.css'],

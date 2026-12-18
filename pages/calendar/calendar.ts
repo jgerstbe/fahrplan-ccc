@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import {
   IonContent,
   IonIcon,
@@ -20,6 +20,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
 @Component({
   selector: 'page-calendar',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     IonContent,

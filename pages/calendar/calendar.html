@@ -32,8 +32,8 @@
         <i>{{favoriteService.friendsInSession(room.guid)}}</i>
       </ion-label>
       <ion-icon
-        *ngIf="favoriteService.isFavorite(room.guid) === 'star'"
-        name="{{favoriteService.isFavorite(room.guid)}}"
+        *ngIf="favoriteService.isFavorite(room.guid)"
+        name="{{ favoriteService.isFavorite(room.guid) ? 'star' : 'star-outline' }}"
         slot="end"
       ></ion-icon>
     </ion-item>

@@ -15,7 +15,9 @@
       color="primary"
       (click)="favoriteService.toggle(event.guid)"
     >
-      <ion-icon name="{{favoriteService.isFavorite(event.guid)}}"></ion-icon>
+      <ion-icon
+        name="{{ favoriteService.isFavorite(event.guid) ? 'star' : 'star-outline' }}"
+      ></ion-icon>
     </ion-fab-button>
   </ion-fab>
 

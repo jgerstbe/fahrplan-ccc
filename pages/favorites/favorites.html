@@ -21,7 +21,7 @@
           <i>{{favoriteService.friendsInSession(room.guid)}}</i>
         </ion-label>
         <ion-icon
-          name="{{favoriteService.isFavorite(room.guid)}}"
+          name="{{ favoriteService.isFavorite(room.guid) ? 'star' : 'star-outline' }}"
           style="color: gold"
           slot="end"
           (click)="removeFavorite(room)"

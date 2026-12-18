@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonButton,
@@ -19,6 +19,7 @@ import { FriendsPage } from '../friends/friends';
 @Component({
   selector: 'page-settings',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FormsModule,
@@ -66,7 +67,7 @@ export class SettingsPage implements OnInit {
 
   saveUUID() {
     localStorage.setItem('fpccc_uuid', this.favoriteService.uuid);
-    this.favoriteService.favorites = [];
+    this.favoriteService.clearFavorites();
     this.favoriteService.friends = [];
     this.favoriteService.load();
     this.editUUID = false;
