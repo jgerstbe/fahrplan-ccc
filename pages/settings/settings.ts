@@ -67,9 +67,7 @@ export class SettingsPage implements OnInit {
 
   saveUUID() {
     localStorage.setItem('fpccc_uuid', this.favoriteService.uuid);
-    this.favoriteService.clearFavorites();
-    this.favoriteService.friends = [];
-    this.favoriteService.load();
+    this.favoriteService.switchAccount();
     this.editUUID = false;
   }
 
