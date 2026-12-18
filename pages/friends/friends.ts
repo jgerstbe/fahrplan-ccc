@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ModalController, NavParams, ViewController } from 'ionic-angular';
-import { Day } from ' ../../data/models';
+import { Day } from '../../data/models';
 import { FavoriteService } from '../../data/favorite.service';
 import { EventService } from '../../data/event.service';
 import { EventDetailPage } from '../eventDetail/eventDetail';

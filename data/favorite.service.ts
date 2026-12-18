@@ -148,7 +148,7 @@ export class FavoriteService {
         console.log('CREATE + SAVE', response);
         localStorage.setItem('fpccc_uuid', uuid);
         this.uuid = uuid;
-        this.nickname = data?.nickname;
+        this.nickname = data && data.nickname;
       })
       .catch((error) => console.error('Could not save data.', error));
   }

@@ -23,7 +23,7 @@ export class SearchPage {
   }
 
   init() {
-    if (!this.eventService?.conference)
+    if (!(this.eventService && this.eventService.conference))
       return setTimeout(() => this.init(), 100);
     this.sessions = this.getAllSessionsFromConference(
       this.eventService.conference

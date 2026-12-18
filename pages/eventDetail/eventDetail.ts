@@ -71,9 +71,10 @@ export class EventDetailPage {
     }
     console.log(
       'videoItemGroup',
-      document.querySelector('#videoItemGroup').offsetWidth
+      (document.querySelector('#videoItemGroup') as HTMLElement).offsetWidth
     );
-    this.videoWidth = document.querySelector('#videoItem').offsetWidth - 30;
+    this.videoWidth =
+      (document.querySelector('#videoItem') as HTMLElement).offsetWidth - 30;
     this.videoHeight = this.videoWidth / 1.77;
     console.log('calcPlayerSize', this.videoWidth, this.videoHeight);
   }

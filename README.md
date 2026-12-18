@@ -12,6 +12,11 @@ Ionic webapp for the chaos communication congress (CCC) event.
 ## tooling
 
 - stackblitz
+- local: `nvm use && npm install && npm start` (Node 16, Angular CLI 7)
+
+## local development
+
+The app is served at http://localhost:4200/ (or http://debian.orb.local:4200/ in this environment) after running `npm start`.
 
 ## history
 

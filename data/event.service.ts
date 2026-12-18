@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Day } from ' ./models';
+import { Day } from './models';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 
@@ -41,7 +41,7 @@ export class EventService {
     fahrplan.schedule.conference.tracks.forEach((t) => {
       tracks[t.name] = t.color;
     });
-    return tracks ?? {};
+    return tracks || {};
   }
 
   /**
@@ -99,7 +99,7 @@ export class EventService {
   }
 
   /**
-   * Calculat a sessions end time.
+   * Calculate a sessions end time.
    */
   calcEnd(start, duration) {
     start = start.split(':');
