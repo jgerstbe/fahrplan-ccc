@@ -1,11 +1,3 @@
-<!-- <ion-header>
-	<ion-navbar>
-		<ion-title>
-			Events
-		</ion-title>
-	</ion-navbar>
-</ion-header> -->
-
 <ion-content>
   <ion-item-group *ngFor="let day of days; let i = index">
     <ion-item-divider class="sticky" color="dark" id="day-{{i}}"
@@ -15,11 +7,12 @@
       <ion-item-divider color="light">{{room}}</ion-item-divider>
       <ion-item
         *ngFor="let event of day.rooms[room]"
+        button
         (click)="clickDetail(event)"
       >
         <ion-icon
           name="bookmark"
-          item-start
+          slot="start"
           [ngStyle]="{color: tracks[event.track]}"
           title="{{event.track}}"
         ></ion-icon>

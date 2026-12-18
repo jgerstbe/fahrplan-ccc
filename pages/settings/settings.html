@@ -1,39 +1,44 @@
-<!-- <ion-header>
-  <ion-navbar>
-    <ion-title> Sync & Settings </ion-title>
-  </ion-navbar>
-</ion-header> -->
-
 <ion-content>
   <ion-list>
     <ion-item-divider class="sticky" color="light"> Nickname </ion-item-divider>
     <ion-item>
-      <ion-label floating>Nickname</ion-label>
-      <ion-input [(ngModel)]="favoriteService.nickname" type="text"></ion-input>
+      <ion-input
+        label="Nickname"
+        label-placement="floating"
+        [(ngModel)]="favoriteService.nickname"
+        type="text"
+      ></ion-input>
     </ion-item>
     <ion-item>
-      <button
-        ion-button
+      <ion-button
+        expand="block"
+        shape="round"
         color="primary"
-        full
-        round
         (click)="favoriteService.save()"
       >
         Save
-      </button>
+      </ion-button>
     </ion-item>
     <ion-item-divider class="sticky" color="light">Friends</ion-item-divider>
     <ion-item>
-      <ion-label floating>Friend ID</ion-label>
-      <ion-input [(ngModel)]="friend_id" type="text"></ion-input>
+      <ion-input
+        label="Friend ID"
+        label-placement="floating"
+        [(ngModel)]="friend_id"
+        type="text"
+      ></ion-input>
     </ion-item>
     <ion-item>
-      <button ion-button color="secondary" full round (click)="onAddFriend()">
+      <ion-button
+        expand="block"
+        shape="round"
+        color="secondary"
+        (click)="onAddFriend()"
+      >
         Add Friend
-      </button>
+      </ion-button>
     </ion-item>
     <ion-item *ngFor="let f of favoriteService.friends">
-      <!-- <ion-label>{{f}}</ion-label> -->
       <span (click)="openFriendsSchedule(f)"
         >{{favoriteService.friendsNicks.get(f) ?
         favoriteService.friendsNicks.get(f) : f}}</span
@@ -41,6 +46,7 @@
       <ion-icon
         name="trash"
         (click)="onDeleteFriend(f)"
+        slot="end"
         class="f-del"
       ></ion-icon>
     </ion-item>
@@ -49,6 +55,7 @@
       <ion-icon
         name="create"
         (click)="editUUID ? editUUID = false: editUUID = true"
+        slot="end"
         class="f-del"
       ></ion-icon>
     </ion-item-divider>
@@ -64,17 +71,23 @@
       </small>
     </ion-item>
     <ion-item>
-      <ion-label floating>UUID</ion-label>
       <ion-input
+        label="UUID"
+        label-placement="floating"
         [(ngModel)]="favoriteService.uuid"
         type="text"
         [disabled]="!editUUID"
       ></ion-input>
     </ion-item>
     <ion-item *ngIf="editUUID">
-      <button ion-button color="secondary" full round (click)="saveUUID()">
+      <ion-button
+        expand="block"
+        shape="round"
+        color="secondary"
+        (click)="saveUUID()"
+      >
         Save
-      </button>
+      </ion-button>
     </ion-item>
     <ion-item-divider class="sticky" color="light">Source</ion-item-divider>
     <ion-item>
@@ -83,19 +96,13 @@
         <a target="_blank" [attr.href]="fahrplan.baseUrl">fahrplan</a> in
         version {{fahrplan.version}}.
       </span>
-      <!-- <span class="break">
-        Based on data from c3vox
-        <a target="_blank" href="https://pretalx.c3voc.de/rc3-2021/schedule"
-          >pretalx schedule</a
-        >.
-      </span> -->
     </ion-item>
     <ion-item-divider class="sticky" color="light">NFO</ion-item-divider>
     <ion-item>
       <span class="break">
         Developed with <ion-icon name="heart"></ion-icon> by
-        <a target="_blankt" href="https://github.com/jgerstbe">@jgerstbe</a> on
-        <a target="_blankt" href="https://github.com/jgerstbe/fahrplan-ccc"
+        <a target="_blank" href="https://github.com/jgerstbe">&#64;jgerstbe</a> on
+        <a target="_blank" href="https://github.com/jgerstbe/fahrplan-ccc"
           >github</a
         >.
       </span>

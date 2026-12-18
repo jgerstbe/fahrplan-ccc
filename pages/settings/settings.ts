@@ -1,28 +1,56 @@
-import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-import { User } from '../../data/models';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonInput,
+  IonItem,
+  IonItemDivider,
+  IonList,
+  ModalController,
+} from '@ionic/angular';
+
+import { EventService } from '../../data/event.service';
 import { FavoriteService } from '../../data/favorite.service';
 import { FriendsPage } from '../friends/friends';
-import { EventService } from '../../data/event.service';
 
 @Component({
   selector: 'page-settings',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonContent,
+    IonList,
+    IonItem,
+    IonItemDivider,
+    IonInput,
+    IonButton,
+    IonIcon,
+  ],
   templateUrl: 'settings.html',
   styleUrls: ['settings.css', '../../styles/sticky.css'],
 })
-export class SettingsPage {
-  fahrplan;
+export class SettingsPage implements OnInit {
+  fahrplan: any = { baseUrl: '', version: '', timestamp: new Date() };
   friend_id: string = '';
   editUUID: boolean = false;
 
   constructor(
-    public navCtrl: NavController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
   ) {
-    this.fahrplan = this.eventService.version;
-    this.fahrplan.timestamp = new Date(this.fahrplan.timestamp);
+    this.eventService.onSchedule.asObservable().subscribe((data) => {
+      if (data && this.eventService.version) {
+        this.fahrplan = {
+          ...this.eventService.version,
+          timestamp: new Date(this.eventService.version.timestamp),
+        };
+      }
+    });
   }
 
   ngOnInit() {}
@@ -45,7 +73,11 @@ export class SettingsPage {
   }
 
   openFriendsSchedule(f) {
-    let modal = this.modalCtrl.create(FriendsPage, { friendUuid: f });
-    modal.present();
+    this.modalCtrl
+      .create({
+        component: FriendsPage,
+        componentProps: { friendUuid: f },
+      })
+      .then((modal) => modal.present());
   }
 }

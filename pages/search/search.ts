@@ -1,16 +1,37 @@
-import { Component } from '@angular/core';
-import { ModalController } from 'ionic-angular';
+import { CommonModule } from '@angular/common';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  IonContent,
+  IonItem,
+  IonList,
+  IonSearchbar,
+  ModalController,
+  ViewDidEnter,
+} from '@ionic/angular';
+import { Subscription } from 'rxjs';
+
 import { EventService } from '../../data/event.service';
 import { FavoriteService } from '../../data/favorite.service';
 import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-search',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonContent,
+    IonSearchbar,
+    IonList,
+    IonItem,
+  ],
   templateUrl: 'search.html',
   styleUrls: ['../../styles/sticky.css', '../../styles/bg.css'],
 })
-export class SearchPage {
+export class SearchPage implements OnInit, OnDestroy, ViewDidEnter {
   sessions = [];
+  private scheduleSubscription?: Subscription;
 
   constructor(
     public modalCtrl: ModalController,
@@ -18,13 +39,26 @@ export class SearchPage {
     public favoriteService: FavoriteService
   ) {}
 
+  ngOnInit() {
+    this.scheduleSubscription = this.eventService.onSchedule
+      .asObservable()
+      .subscribe((data) => {
+        if (data) {
+          this.init();
+        }
+      });
+  }
+
+  ngOnDestroy() {
+    this.scheduleSubscription?.unsubscribe();
+  }
+
   ionViewDidEnter() {
     this.init();
   }
 
   init() {
-    if (!(this.eventService && this.eventService.conference))
-      return setTimeout(() => this.init(), 100);
+    if (!(this.eventService && this.eventService.conference)) return;
     this.sessions = this.getAllSessionsFromConference(
       this.eventService.conference
     );
@@ -48,8 +82,12 @@ export class SearchPage {
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 
   getItems(ev) {
@@ -57,7 +95,7 @@ export class SearchPage {
     this.init();
 
     // set val to the value of the ev target
-    var val = ev.target.value;
+    var val = ev.detail ? ev.detail.value : ev.target.value;
 
     // if the value is an empty string don't filter the items
     if (val && val.trim() != '') {
@@ -70,6 +108,7 @@ export class SearchPage {
             .includes(val.toLowerCase())
         )
           return true;
+        return false;
       });
     }
   }

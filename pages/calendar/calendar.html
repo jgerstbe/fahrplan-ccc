@@ -1,16 +1,10 @@
-<!-- <ion-header>
-  <ion-navbar>
-    <ion-title>Calendar</ion-title>
-  </ion-navbar>
-</ion-header> -->
-
 <ion-content>
-  <ion-segment class="sticky bg-white" [(ngModel)]="activeDay">
-    <ion-segment-button
-      *ngFor="let day of days; let i = index"
-      [value]="i"
-      (click)="activeDay = i"
-    >
+  <ion-segment
+    class="sticky bg-white"
+    [value]="activeDay"
+    (ionChange)="onDayChange($event)"
+  >
+    <ion-segment-button *ngFor="let day of days; let i = index" [value]="i">
       {{day.date.toLocaleDateString()}}
     </ion-segment-button>
   </ion-segment>
@@ -18,12 +12,13 @@
   <ion-list *ngIf="days[activeDay]">
     <ion-item
       *ngFor="let room of days[activeDay].rooms"
+      button
       (click)="clickDetail(room)"
     >
       <ion-icon
         name="bookmark"
         [ngStyle]="{color: tracks[room.track]}"
-        item-start
+        slot="start"
       >
       </ion-icon>
       <ion-label>
@@ -39,9 +34,8 @@
       <ion-icon
         *ngIf="favoriteService.isFavorite(room.guid) === 'star'"
         name="{{favoriteService.isFavorite(room.guid)}}"
-        item-end
+        slot="end"
       ></ion-icon>
-      <!--  style="color:gold;" (click)="favoriteService.toggle(room.guid)"></ion-icon> -->
     </ion-item>
   </ion-list>
 </ion-content>

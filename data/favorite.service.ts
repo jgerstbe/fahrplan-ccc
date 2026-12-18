@@ -7,7 +7,7 @@ import { from } from 'rxjs';
   providedIn: 'root',
 })
 export class FavoriteService {
-  private readonly pantryId: string = 'c1f21fea-716a-4a6b-9264-2df69a51c666';
+  public readonly pantryId: string = 'c1f21fea-716a-4a6b-9264-2df69a51c666';
   private readonly pantryStorageUrl: string = 'https://getpantry.cloud/apiv1/pantry/' + this.pantryId + '/basket/';
   private readonly favLocator: string = 'fpccc_favorites_2026';
   public favorites: string[] = [];

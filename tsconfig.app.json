@@ -4,5 +4,7 @@
     "outDir": "./dist/out-tsc/app",
     "types": []
   },
+  "files": ["app/main.ts"],
+  "include": ["app/**/*.ts", "pages/**/*.ts", "data/**/*.ts"],
   "exclude": ["test.ts", "**/*.spec.ts"]
 }

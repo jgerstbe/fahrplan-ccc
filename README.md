@@ -12,7 +12,7 @@ Ionic webapp for the chaos communication congress (CCC) event.
 ## tooling
 
 - stackblitz
-- local: `nvm use && npm install && npm start` (Node 16, Angular CLI 7)
+- local: `nvm use && npm install && npm start` (Node 22, Angular CLI 18, Ionic 9)
 
 ## local development
 

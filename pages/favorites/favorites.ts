@@ -1,19 +1,41 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-import { EventDetailPage } from '../eventDetail/eventDetail';
-import { Day } from '../../data/models';
-import { FavoriteService } from '../../data/favorite.service';
-import { EventService } from '../../data/event.service';
+import {
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonItemDivider,
+  IonItemGroup,
+  IonLabel,
+  IonList,
+  ModalController,
+  ViewDidEnter,
+} from '@ionic/angular';
 import { cloneDeep } from 'lodash';
+
+import { EventService } from '../../data/event.service';
+import { FavoriteService } from '../../data/favorite.service';
+import { Day } from '../../data/models';
+import { EventDetailPage } from '../eventDetail/eventDetail';
 
 @Component({
   selector: 'page-favorites',
+  standalone: true,
+  imports: [
+    CommonModule,
+    IonContent,
+    IonList,
+    IonItemGroup,
+    IonItemDivider,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
   templateUrl: 'favorites.html',
   styleUrls: ['../../styles/sticky.css'],
 })
-export class FavoritesPage {
+export class FavoritesPage implements ViewDidEnter {
   constructor(
-    public navCtrl: NavController,
     public modalCtrl: ModalController,
     public favoriteService: FavoriteService,
     public eventService: EventService
@@ -66,8 +88,12 @@ export class FavoritesPage {
   }
 
   presentEventDetailModal(data) {
-    let profileModal = this.modalCtrl.create(EventDetailPage, data);
-    profileModal.present();
+    this.modalCtrl
+      .create({
+        component: EventDetailPage,
+        componentProps: { event: data.event },
+      })
+      .then((modal) => modal.present());
   }
 
   removeFavorite(room) {
