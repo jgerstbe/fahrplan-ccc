@@ -1,0 +1,111 @@
+<div class="cal-wrap">
+  <div class="cal-sticky">
+  <div class="cal-controls">
+    <div class="cal-group">
+      <span class="cal-label">Filter</span>
+      <div class="cal-pills">
+        <button
+          type="button"
+          class="cal-pill"
+          *ngFor="let f of filterOptions"
+          [class.active]="filter === f.value"
+          (click)="setFilter(f.value)"
+        >
+          {{ f.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="cal-group">
+      <span class="cal-label">View</span>
+      <div class="cal-pills">
+        <button
+          type="button"
+          class="cal-pill"
+          [class.active]="viewMode === 'week'"
+          (click)="setView('week')"
+        >
+          Week
+        </button>
+        <button
+          type="button"
+          class="cal-pill"
+          [class.active]="viewMode === 'day'"
+          (click)="setView('day')"
+        >
+          Day
+        </button>
+      </div>
+    </div>
+
+    <div class="cal-group">
+      <span class="cal-label">Track</span>
+      <select
+        class="cal-track-select"
+        [class.active]="!!trackFilter"
+        [value]="trackFilter"
+        (change)="onTrackChange($event)"
+      >
+        <option value="">All tracks</option>
+        <option *ngFor="let t of trackNames" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="cal-group cal-day-group" *ngIf="viewMode === 'day'">
+      <span class="cal-label">Day</span>
+      <div class="cal-pills">
+        <button
+          type="button"
+          class="cal-pill"
+          *ngFor="let d of days; let i = index"
+          [class.active]="activeDay === i"
+          (click)="setDay(i)"
+        >
+          {{ d.date | date: 'EE, dd. MMM' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="cal-head"
+    [style.grid-template-columns]="'56px repeat(' + visibleDays.length + ', 1fr)'"
+  >
+    <div class="cal-corner"></div>
+    <div class="cal-day" *ngFor="let d of visibleDays">
+      {{ d.date | date: 'EEE, dd. MMM' }}
+    </div>
+  </div>
+  </div>
+
+  <div
+    #calBody
+    class="cal-body"
+    [style.grid-template-columns]="'56px repeat(' + visibleDays.length + ', 1fr)'"
+  >
+    <div class="cal-times">
+      <div class="cal-hour" *ngFor="let h of hours">
+        <span>{{ h < 10 ? '0' + h : h }}:00</span>
+      </div>
+    </div>
+    <div class="cal-col" *ngFor="let col of columns">
+      <div
+        class="cal-slot"
+        *ngFor="let s of col"
+        [ngStyle]="slotStyle(s)"
+        (click)="clickDetail(s.room)"
+        [title]="s.room.title"
+      >
+        <span class="cal-title">
+          <ion-icon
+            *ngIf="favoriteService.isFavorite(s.room.guid)"
+            name="star"
+            class="cal-star"
+          ></ion-icon>
+          {{ s.room.title }}
+        </span>
+        <span class="cal-meta">{{ s.room.start }} · {{ s.room.room }}</span>
+      </div>
+    </div>
+  </div>
+</div>

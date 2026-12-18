@@ -1,0 +1,56 @@
+.privacy-content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+  line-height: 1.55;
+  color: var(--ion-text-color, #1f2937);
+}
+
+.privacy-intro {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ion-color-step-700, #374151);
+  margin-top: 0;
+}
+
+section {
+  margin-top: 22px;
+}
+
+h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--ion-text-color, #111827);
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+code {
+  font-size: 0.88em;
+  background: var(--app-code-bg, #eef2f7);
+  border-radius: 5px;
+  padding: 1px 5px;
+  word-break: break-word;
+}
+
+a {
+  color: var(--ion-color-primary, #2563eb);
+}
+
+@media (min-width: 900px) {
+  .privacy-content {
+    padding: 28px 32px 48px;
+  }
+}

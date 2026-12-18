@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { AddFriendPage } from '../pages/addFriend/addFriend';
 import { CalendarPage } from '../pages/calendar/calendar';
 import { EventPage } from '../pages/event/event';
 import { FavoritesPage } from '../pages/favorites/favorites';
@@ -9,6 +10,7 @@ import { TabsPage } from '../pages/tabs/tabs';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'tabs', pathMatch: 'full' },
+  { path: 'add-friend', component: AddFriendPage },
   {
     path: 'tabs',
     component: TabsPage,

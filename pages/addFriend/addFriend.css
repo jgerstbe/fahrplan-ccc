@@ -1,0 +1,76 @@
+.invite-host {
+  --background: var(--app-page-background, #f4f6fb);
+}
+
+.invite-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+}
+
+.invite-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.invite-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ion-color-primary, #2563eb), #7c3aed);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.invite-icon {
+  font-size: 48px;
+  color: var(--ion-color-primary, #2563eb);
+}
+
+.invite-state h2 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.invite-state p {
+  margin: 0;
+  color: var(--ion-color-step-650, #4b5563);
+  line-height: 1.5;
+}
+
+.invite-hint {
+  font-size: 0.93rem;
+}
+
+.invite-id {
+  display: inline-block;
+  background: var(--app-code-bg, #eef2f7);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+  word-break: break-all;
+  color: var(--ion-color-step-700, #374151);
+}
+
+.invite-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+@media (min-width: 600px) {
+  .invite-actions {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}

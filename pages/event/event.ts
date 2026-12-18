@@ -94,6 +94,7 @@ export class EventPage implements OnInit, OnDestroy {
       .create({
         component: EventDetailPage,
         componentProps: { event: data.event },
+        cssClass: 'app-modal',
       })
       .then((modal) => modal.present());
   }

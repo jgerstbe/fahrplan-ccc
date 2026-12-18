@@ -1,8 +1,8 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title> {{event?.title}} </ion-title>
+    <ion-title>Session</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="modalCtrl.dismiss()">
+      <ion-button (click)="modalCtrl.dismiss()" aria-label="Close">
         <ion-icon name="close"></ion-icon>
       </ion-button>
     </ion-buttons>
@@ -14,6 +14,11 @@
     <ion-fab-button
       color="primary"
       (click)="favoriteService.toggle(event.guid)"
+      [attr.aria-label]="
+        favoriteService.isFavorite(event.guid)
+          ? 'Remove from favorites'
+          : 'Add to favorites'
+      "
     >
       <ion-icon
         name="{{ favoriteService.isFavorite(event.guid) ? 'star' : 'star-outline' }}"
@@ -21,95 +26,174 @@
     </ion-fab-button>
   </ion-fab>
 
-  <ion-list>
-    <ion-item-group *ngIf="event.subtitle">
-      <ion-item-divider color="light"> Subtitle </ion-item-divider>
-      <ion-item> {{event.subtitle}} </ion-item>
-    </ion-item-group>
-    <ion-item-group *ngIf="hasStream" id="videoItemGroup">
-      <ion-item-divider color="light">Stream: {{event.room}}</ion-item-divider>
-      <ion-item *ngIf="videoWidth && videoHeight">
-        <iframe
-          *ngIf="event.room == 'Saal 1'"
-          src="https://streaming.media.ccc.de/38c3/embed/eins/hls/native"
-          width="{{ videoWidth }}"
-          height="{{ videoHeight }}"
-          frameborder="none"
-          allowfullscreen="allowfullscreen"
-          seamless="seamless"
-          scrolling="no"
-        ></iframe>
-        <iframe
-          *ngIf="event.room == 'Saal GLITCH'"
-          src="https://streaming.media.ccc.de/38c3/embed/glitch/hls/native"
-          width="{{ videoWidth }}"
-          height="{{ videoHeight }}"
-          frameborder="none"
-          allowfullscreen="allowfullscreen"
-          seamless="seamless"
-          scrolling="no"
-        ></iframe>
-        <iframe
-          *ngIf="event.room == 'Saal ZIGZAG'"
-          src="https://streaming.media.ccc.de/38c3/embed/zigzag/hls/native"
-          width="{{ videoWidth }}"
-          height="{{ videoHeight }}"
-          frameborder="none"
-          allowfullscreen="allowfullscreen"
-          seamless="seamless"
-          scrolling="no"
-        ></iframe>
-      </ion-item>
-    </ion-item-group>
-    <ion-item-group *ngIf="event.description">
-      <ion-item-divider color="light"> Description </ion-item-divider>
-      <ion-item>
-        <span class="desc" [innerHtml]="event.description"></span>
-      </ion-item>
-    </ion-item-group>
-    <ion-item-group>
-      <ion-item-divider color="light"> Info </ion-item-divider>
-      <ion-item>
-        <strong>Persons&nbsp;</strong>
-        <span>{{ persons }}</span>
-      </ion-item>
-      <ion-item>
-        <strong class="col-6">Type&nbsp;</strong>
-        {{event.type}}
-      </ion-item>
-      <ion-item>
-        <strong class="col-6">Day&nbsp;</strong>
-        {{event.date.toLocaleDateString()}}
-      </ion-item>
-      <ion-item id="videoItem">
-        <strong>Start time&nbsp;</strong> {{event.start}}
-      </ion-item>
-      <ion-item> <strong>Duration&nbsp;</strong> {{event.duration}} </ion-item>
-      <ion-item> <strong>Room&nbsp;</strong> {{event.room}} </ion-item>
-      <ion-item>
-        <strong>Track&nbsp;</strong>
-        <span [ngStyle]="{color: tracks[event.track]}">{{event.track}}</span>
-      </ion-item>
-      <ion-item>
-        <strong>URL&nbsp;</strong>
-        <a href="{{event.url}}" target="_blank">CCC Event Hub Page</a>
-      </ion-item>
-      <ion-item>
-        <strong>Recording&nbsp;</strong>
-        <a
-          href="https://streaming.media.ccc.de/40c3/relive/{{event.guid}}"
-          target="_blank"
-          >Relive</a
-        >&nbsp;
-        <a href="https://media.ccc.de/v/{{event.guid}}" target="_blank">
-          Recording
-        </a>
-      </ion-item>
-      <ion-item-divider color="light">Friends</ion-item-divider>
-      <ion-item>
+  <article class="detail">
+    <header class="detail-head">
+      <div class="detail-badges">
+        <span
+          *ngIf="event.track"
+          class="badge track"
+          [ngStyle]="{ color: tracks[event.track] }"
+          >{{ event.track }}</span
+        >
+        <span *ngIf="event.type" class="badge">{{ event.type }}</span>
+        <span *ngIf="event.language" class="badge">{{ event.language }}</span>
+        <span *ngIf="event.do_not_record" class="badge warning"
+          >No recording</span
+        >
+      </div>
+      <h1 class="detail-title">{{ event.title }}</h1>
+      <p *ngIf="event.subtitle" class="detail-subtitle">{{ event.subtitle }}</p>
+      <p class="detail-when">
+        <span>{{ event.date | date: 'EEEE, dd. MMMM yyyy' }}</span>
+        <span>{{ event.start }} – {{ eventEnd }}</span>
+        <span>{{ event.room }}</span>
+      </p>
+      <img
+        *ngIf="event.logo"
+        class="detail-logo"
+        [src]="event.logo"
+        [alt]="event.title"
+      />
+    </header>
+
+    <section *ngIf="event.abstract" class="detail-section abstract">
+      <h2>Abstract</h2>
+      <p>{{ event.abstract }}</p>
+    </section>
+
+    <section *ngIf="event.description" class="detail-section">
+      <h2>Description</h2>
+      <div class="desc" [innerHtml]="event.description"></div>
+    </section>
+
+    <section *ngIf="persons.length" class="detail-section">
+      <h2>Speakers</h2>
+      <ul class="person-list">
+        <li *ngFor="let person of persons">
+          <a
+            *ngIf="person.url"
+            [href]="person.url"
+            target="_blank"
+            rel="noopener"
+            >{{ person.public_name }}</a
+          >
+          <span *ngIf="!person.url">{{ person.public_name }}</span>
+          <details *ngIf="person.biography">
+            <summary>Bio</summary>
+            <p class="bio">{{ person.biography }}</p>
+          </details>
+        </li>
+      </ul>
+    </section>
+
+    <section class="detail-section">
+      <h2>Details</h2>
+      <dl class="detail-info">
+        <div>
+          <dt>Date</dt>
+          <dd>{{ event.date | date: 'fullDate' }}</dd>
+        </div>
+        <div>
+          <dt>Time</dt>
+          <dd>{{ event.start }} – {{ eventEnd }}</dd>
+        </div>
+        <div>
+          <dt>Duration</dt>
+          <dd>{{ event.duration }}</dd>
+        </div>
+        <div>
+          <dt>Room</dt>
+          <dd>{{ event.room }}</dd>
+        </div>
+        <div *ngIf="event.type">
+          <dt>Type</dt>
+          <dd>{{ event.type }}</dd>
+        </div>
+        <div *ngIf="event.language">
+          <dt>Language</dt>
+          <dd>{{ event.language }}</dd>
+        </div>
+        <div *ngIf="event.track">
+          <dt>Track</dt>
+          <dd [ngStyle]="{ color: tracks[event.track] }">
+            {{ event.track }}
+          </dd>
+        </div>
+        <div>
+          <dt>Recording</dt>
+          <dd>{{ event.do_not_record ? 'Not recorded' : 'Recording' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section
+      *ngIf="
+        event.url ||
+        event.origin_url ||
+        (event.links && event.links.length) ||
+        (event.attachments && event.attachments.length) ||
+        !event.do_not_record
+      "
+      class="detail-section"
+    >
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li *ngFor="let link of event.links">
+          <a [href]="link.url" target="_blank" rel="noopener">{{
+            link.title || link.url
+          }}</a>
+          <span *ngIf="link.type" class="link-type">{{ link.type }}</span>
+        </li>
+        <li *ngFor="let attachment of event.attachments">
+          <a [href]="attachment.url" target="_blank" rel="noopener">{{
+            attachment.title || attachment.url
+          }}</a>
+          <span class="link-type">attachment</span>
+        </li>
+        <li *ngIf="event.url">
+          <a [href]="event.url" target="_blank" rel="noopener"
+            >Event page</a
+          >
+        </li>
+        <li *ngIf="event.origin_url">
+          <a [href]="event.origin_url" target="_blank" rel="noopener"
+            >CFP entry</a
+          >
+        </li>
+        <li *ngIf="!event.do_not_record">
+          <a
+            [href]="'https://streaming.media.ccc.de/40c3/relive/' + event.guid"
+            target="_blank"
+            rel="noopener"
+            >Relive</a
+          >
+        </li>
+        <li *ngIf="!event.do_not_record">
+          <a
+            [href]="'https://media.ccc.de/v/' + event.guid"
+            target="_blank"
+            rel="noopener"
+            >Recording</a
+          >
+        </li>
+      </ul>
+    </section>
+
+    <section *ngIf="hasStream && streamUrl" class="detail-section">
+      <h2>Live stream · {{ event.room }}</h2>
+      <iframe
+        class="stream-frame"
+        [src]="streamUrl"
+        allowfullscreen
+      ></iframe>
+    </section>
+
+    <section class="detail-section">
+      <h2>Friends</h2>
+      <p>
         {{ favoriteService.friendsInSession(event.guid) || 'No friends are
         attending this session.' }}
-      </ion-item>
-    </ion-item-group>
-  </ion-list>
+      </p>
+    </section>
+  </article>
 </ion-content>

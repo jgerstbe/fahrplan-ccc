@@ -24,11 +24,9 @@ export class EventService {
         this.conference = data.schedule.conference;
         this.tracks = this.parseTracks(data);
         this.daysWithSessionsByTime = this.parseDaysBySessionTime(data);
+        // assign before emitting: settings reads version on the schedule event
+        this.version = { src: congressUrl, version: data.schedule.version };
         this.onSchedule.next(data);
-        this.version = {
-          baseUrl: data.schedule.base_url,
-          version: data.schedule.version,
-        };
       },
       (error) => {
         console.error('Could not load schedule.', error);

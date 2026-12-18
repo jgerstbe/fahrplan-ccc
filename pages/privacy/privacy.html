@@ -1,0 +1,181 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Privacy Information</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" aria-label="Close">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <article class="privacy-content">
+    <p class="privacy-intro">
+      This app is a private, non-commercial hobby project for browsing the
+      Chaos Communication Congress schedule and optionally sharing favorites
+      with friends. It is designed to keep data on your device unless you
+      actively enable sync.
+    </p>
+
+    <section>
+      <h2>1. Controller and contact</h2>
+      <p>
+        Controller within the meaning of the EU General Data Protection
+        Regulation (GDPR / DSGVO) is the operator of this instance
+        (<a
+          href="https://github.com/jgerstbe/fahrplan-ccc"
+          target="_blank"
+          rel="noopener"
+          >github.com/jgerstbe/fahrplan-ccc</a
+        >). For privacy requests, please use the contact options on the
+        operator's GitHub profile
+        (<a href="https://github.com/jgerstbe" target="_blank" rel="noopener"
+          >github.com/jgerstbe</a
+        >). Please do not post personal data publicly in issues.
+      </p>
+      <p>
+        This is a private project for a very small group of users. There is no
+        user account, no email address, no password, no advertising and no
+        analytics or tracking.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Local storage (always)</h2>
+      <p>
+        Without activating sync, the app works completely locally. The
+        following data is stored in your browser's <code>localStorage</code>
+        and never leaves your device:
+      </p>
+      <ul>
+        <li>favorite session IDs,</li>
+        <li>your nickname (if you enter one),</li>
+        <li>friend IDs and friend nicknames,</li>
+        <li>the sync preference and, once activated, your sync ID.</li>
+      </ul>
+      <p>
+        This storage is strictly necessary to provide the requested app
+        functionality (Section 25(2) No. 2 TDDDG; Art. 6(1)(b) GDPR where
+        applicable). You can delete it at any time in your browser settings.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Sync (opt-in only)</h2>
+      <p>
+        Sync and friends are <strong>disabled by default</strong>. No request
+        to Firebase/Firestore is made until you explicitly activate sync in
+        Settings. When you activate sync:
+      </p>
+      <ul>
+        <li>
+          You are given a random public sync ID. If you edit it, the ID shown
+          is your chosen ID.
+        </li>
+        <li>
+          Your nickname, favorite session IDs, friend IDs and friend nicknames
+          are stored in a Cloud Firestore database under
+          <code>profiles/&lt;sync-id&gt;</code>.
+        </li>
+        <li>
+          <strong>The store is public by design and has no authentication.</strong>
+          Anyone who knows your sync ID can read, modify or delete your
+          profile, and anyone with an invite link can read your profile. Do
+          not store sensitive or real personal data in your nickname.
+        </li>
+        <li>
+          The data is used solely to synchronize your favorites across devices
+          and to show friends' favorites to each other.
+        </li>
+      </ul>
+      <p>
+        Legal basis for sync is your consent (Art. 6(1)(a) GDPR; § 25(1)
+        TDDDG). You can withdraw consent at any time by using the
+        <strong>DELETE ME</strong> button in Settings. That deletes the Firestore
+        profile and switches the app back to local-only mode. Withdrawal does
+        not affect the lawfulness of processing before withdrawal.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Recipients and third-country transfers</h2>
+      <p>
+        For sync and hosting, the app uses services of Google:
+        Firebase Hosting and Cloud Firestore (Google Ireland Limited, Gordon
+        House, Barrow Street, Dublin 4, Ireland; Google LLC in the USA). The
+        Firebase project for this app is hosted by Google. Google may process
+        connection data (including IP addresses) and store the public profile
+        data. For transfers to the USA, Google relies on the EU-US Data Privacy
+        Framework and/or EU Standard Contractual Clauses where applicable.
+        Please see Google's privacy information for details.
+      </p>
+      <p>
+        The event schedule is loaded from
+        <code>api.events.ccc.de</code> (CCC events API). Your browser connects
+        directly to that server, so its operator can see your IP address and
+        request metadata.
+      </p>
+      <p>
+        Outside of that, no data is shared with third parties. There are no
+        tracking pixels, fonts or analytics loaded from third-party servers.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Storage duration and deletion</h2>
+      <p>
+        Public profile data is stored until you delete it. The
+        <strong>DELETE ME</strong> button removes the profile document from
+        Firestore immediately and clears your sync ID from this device. Local
+        favorites remain on your device until you remove them in the app or
+        clear your browser storage. Deleted profiles are no longer accessible
+        through the app. Backups or log data held by Google may be retained
+        for a limited period under Google's own retention policies.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Your rights</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li>access your personal data (Art. 15 GDPR),</li>
+        <li>rectification of inaccurate data (Art. 16 GDPR),</li>
+        <li>erasure (Art. 17 GDPR),</li>
+        <li>restriction of processing (Art. 18 GDPR),</li>
+        <li>data portability (Art. 20 GDPR),</li>
+        <li>object to processing (Art. 21 GDPR),</li>
+        <li>
+          withdraw your consent at any time (Art. 7(3) GDPR) — e.g. with
+          DELETE ME,
+        </li>
+        <li>
+          lodge a complaint with a data protection supervisory authority
+          (Art. 77 GDPR), especially in the EU member state where you live.
+        </li>
+      </ul>
+      <p>
+        Since the app stores only pseudonymous local and public data and does
+        not require an account, we may not be able to identify you personally
+        without your sync ID.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Cookies, analytics, automated decisions</h2>
+      <p>
+        The app sets no cookies. It uses no analytics, advertising, tracking,
+        profiling or automated decision-making.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Changes</h2>
+      <p>
+        This information describes the current technical setup. It will be
+        updated if the app's data processing changes. Last updated: December
+        2026.
+      </p>
+    </section>
+  </article>
+</ion-content>
