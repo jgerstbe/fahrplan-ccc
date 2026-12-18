@@ -99,6 +99,7 @@ export class FriendsPage implements OnInit {
       .create({
         component: EventDetailPage,
         componentProps: { event: data.event },
+        cssClass: 'app-modal',
       })
       .then((modal) => modal.present());
   }

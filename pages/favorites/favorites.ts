@@ -112,6 +112,7 @@ export class FavoritesPage implements OnInit, OnDestroy, ViewDidEnter {
       .create({
         component: EventDetailPage,
         componentProps: { event: data.event },
+        cssClass: 'app-modal',
       })
       .then((modal) => modal.present());
   }

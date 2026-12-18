@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Friend invitation</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" aria-label="Close">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="invite-card">
+    <ng-container [ngSwitch]="state">
+      <div *ngSwitchCase="'loading'" class="invite-state">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Looking up <code>{{ friendId }}</code>…</p>
+      </div>
+
+      <div *ngSwitchCase="'confirm'" class="invite-state">
+        <div class="invite-avatar">{{ displayName.charAt(0).toUpperCase() }}</div>
+        <h2>Do you want to add {{ displayName }} as a friend?</h2>
+        <p class="invite-hint">
+          You will be able to see which sessions they favorited. Their public
+          profile is loaded from the sync store.
+        </p>
+        <code class="invite-id">{{ friendId }}</code>
+        <div class="invite-actions">
+          <ion-button
+            expand="block"
+            shape="round"
+            fill="outline"
+            color="medium"
+            (click)="close()"
+          >
+            Cancel
+          </ion-button>
+          <ion-button
+            expand="block"
+            shape="round"
+            color="primary"
+            (click)="addFriend()"
+          >
+            Add {{ displayName }}
+          </ion-button>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'not-found'" class="invite-state">
+        <ion-icon name="person-add-outline" class="invite-icon"></ion-icon>
+        <h2>Profile not found</h2>
+        <p>
+          No public profile exists for this friend ID. It may have been deleted
+          or the link is incomplete.
+        </p>
+        <code class="invite-id">{{ friendId }}</code>
+        <div class="invite-actions">
+          <ion-button expand="block" shape="round" color="primary" (click)="close()">
+            Close
+          </ion-button>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'disabled'" class="invite-state">
+        <ion-icon name="cloud-offline-outline" class="invite-icon"></ion-icon>
+        <h2>Sync is turned off</h2>
+        <p>
+          Friends use the public sync store. Nothing is sent to Firebase until
+          you activate sync in Settings. Enable sync to look up this friend
+          and add them.
+        </p>
+        <div class="invite-actions">
+          <ion-button
+            expand="block"
+            shape="round"
+            fill="outline"
+            color="medium"
+            (click)="close()"
+          >
+            Cancel
+          </ion-button>
+          <ion-button
+            expand="block"
+            shape="round"
+            color="primary"
+            (click)="openSettings()"
+          >
+            Open Settings
+          </ion-button>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'error'" class="invite-state">
+        <ion-icon name="warning-outline" class="invite-icon"></ion-icon>
+        <h2>Could not open invitation</h2>
+        <p>{{ errorMessage }}</p>
+        <code class="invite-id" *ngIf="friendId">{{ friendId }}</code>
+        <div class="invite-actions">
+          <ion-button expand="block" shape="round" color="primary" (click)="close()">
+            Close
+          </ion-button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

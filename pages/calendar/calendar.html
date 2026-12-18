@@ -1,6 +1,7 @@
 <ion-content>
+  <div class="mobile-only">
   <ion-segment
-    class="sticky bg-white"
+    class="sticky"
     [value]="activeDay"
     (ionChange)="onDayChange($event)"
   >
@@ -38,4 +39,7 @@
       ></ion-icon>
     </ion-item>
   </ion-list>
+  </div>
+
+  <page-calendar-grid class="desktop-only"></page-calendar-grid>
 </ion-content>

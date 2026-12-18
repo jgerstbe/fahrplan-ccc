@@ -30,7 +30,7 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
     IonLabel,
   ],
   templateUrl: 'search.html',
-  styleUrls: ['../../styles/sticky.css', '../../styles/bg.css'],
+  styleUrls: ['../../styles/sticky.css'],
 })
 export class SearchPage implements OnInit, OnDestroy, ViewDidEnter {
   sessions = [];
@@ -89,6 +89,7 @@ export class SearchPage implements OnInit, OnDestroy, ViewDidEnter {
       .create({
         component: EventDetailPage,
         componentProps: { event: data.event },
+        cssClass: 'app-modal',
       })
       .then((modal) => modal.present());
   }

@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Public profile store for fahrplan-ccc.
+//
+// There is intentionally no authentication: anyone who knows a sync ID can
+// read and write that profile (the sync ID is the share credential). To limit
+// abuse, writes are restricted to the profiles collection, valid document IDs,
+// and the expected schema with size limits. Listing/querying profiles is not
+// allowed; clients can only fetch a profile by its exact ID.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /profiles/{profileId} {
+      function validProfileId() {
+        return profileId.matches('^[A-Za-z0-9_-]{8,64}$');
+      }
+
+      function validProfile(data) {
+        return data.keys().hasOnly([
+            'nickname',
+            'favorites',
+            'friends',
+            'friendsNicks',
+            'version'
+          ])
+          && data.keys().hasAll([
+            'nickname',
+            'favorites',
+            'friends',
+            'friendsNicks',
+            'version'
+          ])
+          && data.nickname is string
+          && data.nickname.size() <= 60
+          && data.favorites is list
+          && data.favorites.size() <= 2000
+          && data.friends is list
+          && data.friends.size() <= 200
+          && data.friendsNicks is map
+          && data.friendsNicks.keys().size() <= 200
+          && data.version is int;
+      }
+
+      allow get: if validProfileId();
+      allow list: if false;
+
+      allow create: if validProfileId() && validProfile(request.resource.data);
+      allow update: if validProfileId() && validProfile(request.resource.data);
+      allow delete: if validProfileId();
+    }
+  }
+}

@@ -16,6 +16,7 @@ import { EventService } from '../../data/event.service';
 import { FavoriteService } from '../../data/favorite.service';
 import { Day } from '../../data/models';
 import { EventDetailPage } from '../eventDetail/eventDetail';
+import { CalendarGridComponent } from '../calendarGrid/calendar-grid';
 
 @Component({
   selector: 'page-calendar',
@@ -30,9 +31,10 @@ import { EventDetailPage } from '../eventDetail/eventDetail';
     IonItem,
     IonIcon,
     IonLabel,
+    CalendarGridComponent,
   ],
   templateUrl: 'calendar.html',
-  styleUrls: ['../../styles/sticky.css', '../../styles/bg.css'],
+  styleUrls: ['../../styles/sticky.css'],
 })
 export class CalendarPage implements OnInit, OnDestroy {
   constructor(
@@ -87,6 +89,7 @@ export class CalendarPage implements OnInit, OnDestroy {
       .create({
         component: EventDetailPage,
         componentProps: { event: data.event },
+        cssClass: 'app-modal',
       })
       .then((modal) => modal.present());
   }

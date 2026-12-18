@@ -1,0 +1,400 @@
+:root {
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2158cf;
+  --ion-color-primary-tint: #3b74ed;
+
+  --ion-color-secondary: #0f766e;
+  --ion-color-secondary-rgb: 15, 118, 110;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0d6861;
+  --ion-color-secondary-tint: #27847d;
+
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220, 38, 38;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #c22121;
+  --ion-color-danger-tint: #e03c3c;
+
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: rgba(255, 255, 255, 0.92);
+  --ion-tab-bar-background: rgba(255, 255, 255, 0.96);
+  --ion-tab-bar-border-color: #e2e8f0;
+
+  --app-surface: #ffffff;
+  --app-border: #e2e8f0;
+  --app-page-background: #ffffff;
+  --app-code-bg: #eef2f7;
+  --app-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --app-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+}
+
+html,
+body {
+  background: var(--app-page-background);
+  color: var(--ion-text-color);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--ion-color-primary);
+}
+
+ion-content {
+  --background: var(--app-page-background);
+}
+
+/* opaque so the sticky day switcher hides content scrolling underneath */
+page-calendar ion-segment {
+  background-color: #ffffff;
+}
+
+/* rounded cards on every viewport */
+page-search ion-list,
+page-calendar ion-list,
+page-favorites ion-list,
+page-event ion-list {
+  padding: 12px;
+}
+
+/* sessions has no ion-list, so pad the day groups directly */
+page-event ion-content > ion-item-group {
+  padding: 12px;
+}
+
+page-search ion-item,
+page-calendar ion-item,
+page-favorites ion-item,
+page-event ion-item {
+  --background: var(--app-surface);
+  --border-radius: 14px;
+  --border-width: 0;
+  --inner-border-width: 0;
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  --min-height: 72px;
+  margin-bottom: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+}
+
+page-search ion-item:hover,
+page-calendar ion-item:hover,
+page-favorites ion-item:hover,
+page-event ion-item:hover {
+  box-shadow: var(--app-shadow-hover);
+}
+
+/* Ionic's :host defaults outspecific element selectors, so add a class to win */
+ion-searchbar.searchbar {
+  --border-radius: 14px;
+}
+
+page-search ion-searchbar.searchbar {
+  padding: 0;
+}
+
+.searchbar-wrap {
+  padding: 8px 12px;
+  background: var(--app-page-background);
+}
+
+page-favorites ion-item-group > ion-item-divider,
+page-event ion-content > ion-item-group > ion-item-group > ion-item-divider {
+  margin: 0 0 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* day header must stay visually distinct from room labels when sticky */
+page-event ion-content > ion-item-group > ion-item-divider.sticky {
+  --background: #e8eef7;
+  --color: #0f172a;
+  margin: 0 0 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  z-index: 10;
+}
+
+/* the day-list is the mobile view, the time grid the desktop one */
+.mobile-only {
+  display: block;
+}
+.desktop-only {
+  display: none;
+}
+
+ion-item-divider {
+  --background: #f8fafc;
+  --color: #475569;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --color: var(--ion-text-color);
+  --border-color: var(--app-border);
+  backdrop-filter: blur(14px);
+}
+
+ion-button {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+ion-button:focus-visible,
+ion-icon:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+ion-tab-bar {
+  --background: var(--ion-tab-bar-background);
+  --border: 1px solid var(--ion-tab-bar-border-color);
+  backdrop-filter: blur(14px);
+}
+
+/* Desktop layout: persistent sidebar + centered content, mobile stays as-is. */
+@media (min-width: 900px) {
+  ion-tabs.app-tabs {
+    flex-direction: row !important;
+  }
+
+  ion-tabs.app-tabs > .tabs-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar {
+    order: -1;
+    flex: 0 0 230px !important;
+    width: 230px !important;
+    height: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 18px 12px !important;
+    border-top: 0 !important;
+    border-right: 1px solid var(--app-border) !important;
+    /* transparent: the menu shares the page background instead of clashing with it */
+    background: transparent !important;
+    --background: transparent;
+    contain: none !important;
+    box-sizing: border-box !important;
+    z-index: 20;
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar ion-tab-button {
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100%;
+    max-width: none !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 3px 0;
+    padding: 0 14px !important;
+    border-radius: 10px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+    --color: #475569;
+    --color-selected: var(--ion-color-primary);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar ion-tab-button.tab-selected {
+    background: rgba(37, 99, 235, 0.1);
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar ion-tab-button:hover {
+    background: rgba(100, 116, 139, 0.09);
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar ion-tab-button ion-icon {
+    font-size: 20px;
+    margin: 0 12px 0 0 !important;
+  }
+
+  ion-tabs.app-tabs > ion-tab-bar ion-tab-button ion-label {
+    margin: 0 !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  ion-modal.app-modal {
+    --width: min(760px, 92vw);
+    --height: min(86vh, 900px);
+    --border-radius: 18px;
+    --box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  }
+
+  page-search ion-content::part(scroll),
+  page-calendar ion-content::part(scroll),
+  page-favorites ion-content::part(scroll),
+  page-event ion-content::part(scroll),
+  page-friends ion-content::part(scroll),
+  page-eventDetail ion-content::part(scroll) {
+    padding-left: max(32px, calc((100% - 1120px) / 2));
+    padding-right: max(32px, calc((100% - 1120px) / 2));
+    padding-bottom: 56px;
+  }
+
+  /* Ionic's ion-list uses contain: content, which clips card shadows at the list edges */
+  page-search ion-list,
+  page-favorites ion-list,
+  page-settings ion-list {
+    contain: none;
+  }
+
+  page-calendar ion-content {
+    --overflow: hidden;
+  }
+
+  page-calendar ion-content::part(scroll) {
+    padding-bottom: 0;
+  }
+
+  page-calendar-grid {
+    height: 100%;
+  }
+
+  .searchbar-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 0 18px;
+  }
+
+  page-search ion-searchbar.searchbar {
+    --background: #ffffff;
+    --box-shadow: var(--app-shadow);
+  }
+
+  .mobile-only {
+    display: none;
+  }
+
+  .desktop-only {
+    display: block;
+  }
+
+  page-search ion-list,
+  page-calendar ion-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+  }
+
+  page-search ion-item,
+  page-calendar ion-item,
+  page-favorites ion-item,
+  page-event ion-item {
+    margin-bottom: 0;
+    transition: box-shadow 140ms ease, transform 140ms ease;
+  }
+
+  page-search ion-item:hover,
+  page-calendar ion-item:hover,
+  page-favorites ion-item:hover,
+  page-event ion-item:hover {
+    transform: translateY(-1px);
+  }
+
+  page-favorites ion-list {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+  }
+
+  page-favorites ion-item-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  page-favorites ion-item-group > ion-item-divider {
+    grid-column: 1 / -1;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  page-event ion-content > ion-item-group {
+    max-width: 1120px;
+    margin: 0 auto 26px;
+    padding: 0;
+  }
+
+  page-event ion-content > ion-item-group > ion-item-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px 14px;
+    margin-bottom: 16px;
+  }
+
+  page-event ion-content > ion-item-group > ion-item-group > ion-item-divider {
+    grid-column: 1 / -1;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  page-eventDetail ion-content::part(scroll) {
+    padding-top: 20px;
+  }
+
+  page-eventDetail .desc {
+    line-height: 1.55;
+  }
+
+  page-eventDetail iframe {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+}
+
+/* temporary: show the new calendar grid on mobile for testing */
+@media (max-width: 899px) {
+  page-calendar .mobile-only {
+    display: none;
+  }
+
+  page-calendar .desktop-only {
+    display: block;
+  }
+
+  page-calendar ion-content {
+    --overflow: hidden;
+  }
+
+  page-calendar-grid {
+    height: 100%;
+  }
+}

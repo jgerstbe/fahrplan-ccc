@@ -26,7 +26,7 @@ export class Event {
   url: string;
   id: number;
   guid: string;
-  logo: null;
+  logo: string | null;
   date: Date;
   start: string;
   duration: string;
@@ -42,8 +42,11 @@ export class Event {
   recording_license: string;
   do_not_record: boolean;
   persons: any[];
-  links: string[];
+  links: any[];
   attachments: any[];
+  origin_url?: string;
+  end?: string;
+  do_not_stream?: boolean;
 }
 
 export class User {
