@@ -26,6 +26,7 @@ export class FavoriteService {
   private readonly syncIdLocator = 'fpccc_sync_id';
   private readonly pendingSyncLocator = 'fpccc_pending_sync';
   private readonly saveDebounceMs = 800;
+  private readonly friendsRefreshMs = 5 * 60 * 1000;
 
   private readonly favoritesSubject = new BehaviorSubject<string[]>([]);
   public readonly favorites$: Observable<string[]> =
@@ -46,9 +47,18 @@ export class FavoriteService {
   private saveVersion = 0;
   private accountGeneration = 0;
   private activeSave: Promise<void> | null = null;
+  private friendsRefreshTimer: ReturnType<typeof setInterval> | null = null;
+  private friendsRefreshInFlight = false;
 
   constructor(private firestore: FirestoreClient) {
     this.load();
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          this.refreshFriends();
+        }
+      });
+    }
   }
 
   public isFavorite(guid): boolean {
@@ -98,6 +108,7 @@ export class FavoriteService {
     this.syncEnabled = true;
     this.uuid = syncId;
     this.syncStatus = 'loading';
+    this.startFriendsRefresh();
     const generation = this.accountGeneration;
     void this.loadRemote(generation);
   }
@@ -314,6 +325,7 @@ export class FavoriteService {
     this.syncEnabled = true;
     this.uuid = syncId;
     this.clearPendingSync();
+    this.startFriendsRefresh();
 
     if (remote) {
       this.applyRemoteMerged(remote, true);
@@ -379,6 +391,7 @@ export class FavoriteService {
 
   private switchToLocalOnly() {
     this.cancelScheduledSave();
+    this.stopFriendsRefresh();
     this.syncEnabled = false;
     this.uuid = '';
     this.syncStatus = 'local';
@@ -439,8 +452,44 @@ export class FavoriteService {
     this.syncStatus = 'synced';
     this.syncError = '';
     this.localFriends.clear();
+    this.startFriendsRefresh();
     this.loadAllFriends().subscribe({
       error: (error) => console.error('loadAllFriends', error),
+    });
+  }
+
+  private startFriendsRefresh() {
+    this.stopFriendsRefresh();
+    this.friendsRefreshTimer = setInterval(
+      () => this.refreshFriends(),
+      this.friendsRefreshMs
+    );
+  }
+
+  private stopFriendsRefresh() {
+    if (this.friendsRefreshTimer !== null) {
+      clearInterval(this.friendsRefreshTimer);
+      this.friendsRefreshTimer = null;
+    }
+  }
+
+  private refreshFriends() {
+    if (
+      !this.syncEnabled ||
+      this.friendsRefreshInFlight ||
+      this.friends.length === 0
+    ) {
+      return;
+    }
+    this.friendsRefreshInFlight = true;
+    this.loadAllFriends().subscribe({
+      next: () => {
+        this.friendsRefreshInFlight = false;
+      },
+      error: (error) => {
+        this.friendsRefreshInFlight = false;
+        console.warn('Could not refresh friends', error);
+      },
     });
   }
 
